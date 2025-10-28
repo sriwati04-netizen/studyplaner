@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduSolve - Rencana Belajar Pintar</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f2f5fa;
+      color: #333;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #4e73df;
+      color: white;
+      padding: 2rem 1rem;
+      border-radius: 0 0 2rem 2rem;
+    }
+
+    section {
+      background: white;
+      margin: 2rem auto;
+      padding: 1.5rem;
+      width: 90%;
+      max-width: 600px;
+      border-radius: 1rem;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    button {
+      background-color: #1cc88a;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #17a673;
+      transform: scale(1.05);
+    }
+
+    footer {
+      margin-top: 30px;
+      padding: 20px;
+      background: #4e73df;
+      color: white;
+      border-radius: 2rem 2rem 0 0;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .result-box {
+      background-color: #e8f5e9;
+      border-left: 6px solid #1cc88a;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📚 EduSolve</h1>
+    <p>Temukan gaya belajarmu & buat rencana belajar cerdas dengan AI</p>
+  </header>
+
+  <section class="quiz">
+    <h2>Kuis Gaya Belajar</h2>
+    <p>Pilih jawaban yang paling sesuai dengan dirimu:</p>
+    <form id="quizForm">
+      <label>1. Aku lebih mudah belajar dengan...</label><br>
+      <input type="radio" name="q1" value="visual"> Melihat gambar/video<br>
+      <input type="radio" name="q1" value="auditory"> Mendengar penjelasan<br>
+      <input type="radio" name="q1" value="kinesthetic"> Melakukan praktik langsung<br><br>
+
+      <label>2. Aku belajar paling fokus saat...</label><br>
+      <input type="radio" name="q2" value="morning"> Pagi hari<br>
+      <input type="radio" name="q2" value="evening"> Malam hari<br>
+      <input type="radio" name="q2" value="noisy"> Saat suasana ramai<br><br>
+
+      <button type="button" onclick="generatePlan()">Buat Rencana Belajar</button>
+    </form>
+  </section>
+
+  <section id="planSection" class="hidden">
+    <h2>🎯 Rencana Belajarmu</h2>
+    <div id="planResult" class="result-box"></div>
+  </section>
+
+  <footer>
+    <p>© 2025 EduSolve AI | SMA Project by <a href="https://github.com/edusolverai" style="color:#ffeb3b;">edusolverai</a></p>
+  </footer>
+
+  <script>
+    function generatePlan() {
+      const q1 = document.querySelector('input[name="q1"]:checked');
+      const q2 = document.querySelector('input[name="q2"]:checked');
+      const planSection = document.getElementById('planSection');
+      const planResult = document.getElementById('planResult');
+
+      if (!q1 || !q2) {
+        alert('Harap isi semua pertanyaan terlebih dahulu!');
+        return;
+      }
+
+      let style = q1.value;
+      let time = q2.value;
+
+      let plan = "";
+
+      if (style === "visual") plan += "📘 Kamu tipe pembelajar Visual: gunakan video, mind map, dan infografik.<br>";
+      if (style === "auditory") plan += "🎧 Kamu tipe Auditori: rekam suaramu atau dengarkan podcast edukatif.<br>";
+      if (style === "kinesthetic") plan += "✋ Kamu tipe Kinestetik: belajar sambil praktik dan eksperimen kecil.<br>";
+
+      if (time === "morning") plan += "🌅 Waktu terbaikmu adalah pagi hari — belajar 1 jam setelah bangun tidur.<br>";
+      if (time === "evening") plan += "🌙 Malam hari cocok untukmu — belajar sebelum tidur sambil refleksi.<br>";
+      if (time === "noisy") plan += "🎵 Suasana ramai malah membuatmu fokus — coba belajar di kafe atau ruang terbuka.<br>";
+
+      const tips = [
+        "💡 Coba teknik Pomodoro (belajar 25 menit, istirahat 5 menit).",
+        "📅 Buat jadwal belajar mingguan agar tidak menumpuk.",
+        "🧘‍♀️ Istirahat sejenak setiap 1 jam agar pikiran segar.",
+        "📝 Gunakan warna berbeda saat membuat catatan.",
+        "🎯 Tentukan target kecil setiap hari dan rayakan pencapaianmu."
+      ];
+
+      const randomTip = tips[Math.floor(Math.random() * tips.length)];
+      planResult.innerHTML = plan + "<br>" + randomTip;
+      planSection.classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
